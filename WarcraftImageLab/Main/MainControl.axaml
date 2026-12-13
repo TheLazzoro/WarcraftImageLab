@@ -3,6 +3,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:model="clr-namespace:WarcraftImageLab.Model"
+             xmlns:cc="clr-namespace:WarcraftImageLab.CustomComponents"
              xmlns:preview="clr-namespace:WarcraftImageLab.Preview"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800"
@@ -12,38 +13,35 @@
           ColumnDefinitions="500,*"
           RowDefinitions="Auto,*,40">
 
-        <Grid Grid.Row="1"
-              Margin="5,0,10,0"
-              RowDefinitions="Auto,*">
-
-            <!-- Column headers -->
-            <Grid ColumnDefinitions="350,100,*">
-                <Border Classes="listHeader">
-                    <TextBlock Text="File" />
-                </Border>
-                <Border Classes="listHeader" Grid.Column="1">
-                    <TextBlock Text="Size" />
-                </Border>
-                <Border Classes="listHeader" Grid.Column="2" BorderThickness="1" />
-            </Grid>
-
-            <ListBox x:Name="listViewFiles"
-                     Classes="list"
-                     Grid.Row="1"
-                     SelectionMode="Multiple"
-                     SelectionChanged="listViewFiles_SelectionChanged"
-                     KeyDown="listViewFiles_KeyDown">
+        <cc:GridListBox x:Name="listViewFiles"
+                        Grid.Row="1"
+                        Margin="5,0,10,0"
+                        SelectionMode="Multiple"
+                        SelectionChanged="listViewFiles_SelectionChanged"
+                        KeyDown="listViewFiles_KeyDown">
+                <cc:GridListBox.Header>
+                    <Grid ColumnDefinitions="350,100,*">
+                        <Border Classes="listHeader">
+                            <TextBlock Text="File" />
+                        </Border>
+                        <Border Classes="listHeader" Grid.Column="1">
+                            <TextBlock Text="Size" />
+                        </Border>
+                        <Border Classes="listHeader" Grid.Column="2" BorderThickness="1" />
+                    </Grid>
+                </cc:GridListBox.Header>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="model:FileItem">
                         <Grid ColumnDefinitions="350,100"
                               Background="Transparent"
                               ToolTip.Tip="{Binding FullPath}">
                             <TextBlock Text="{Binding FileName}"
-                                       TextTrimming="CharacterEllipsis"
-                                       Margin="4,0" />
+                                       ClipToBounds="True"
+                                       Margin="6,0" />
                             <TextBlock Grid.Column="1"
                                        Text="{Binding Size}"
-                                       Margin="4,0" />
+                                       ClipToBounds="True"
+                                       Margin="6,0" />
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -54,8 +52,7 @@
                         <MenuItem x:Name="menuRemoveItem" Header="Remove" Click="menuRemoveItem_Click" />
                     </ContextMenu>
                 </ListBox.ContextMenu>
-            </ListBox>
-        </Grid>
+        </cc:GridListBox>
 
         <TextBlock x:Name="textBlockItemCount"
                    Grid.Row="2"

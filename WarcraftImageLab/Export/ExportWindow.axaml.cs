@@ -1,4 +1,5 @@
 ﻿using Avalonia.Controls;
+using WarcraftImageLab.CustomComponents;
 using Avalonia.Interactivity;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -22,6 +23,7 @@ namespace WarcraftImageLab.Export
         public ExportWindow(string outputFileName, string dir, string[] files)
         {
             InitializeComponent();
+            WindowSize.SetOuterSize(this, 555, 308); // Outer size of the WPF window
 
             viewModel = new ExportWindowViewModel();
             listViewErrors.ItemsSource = viewModel.FileItems;

@@ -4,9 +4,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              x:Class="WarcraftImageLab.Export.SettingsDdsControl">
-    <Grid RowDefinitions="Auto,Auto,Auto,40,Auto">
+    <!-- Top-aligned: Avalonia would hand spare height to the Auto rows; WPF leaves it below the last row. -->
+    <Grid VerticalAlignment="Top" RowDefinitions="Auto,Auto,Auto,40,Auto">
 
-        <TextBlock Text="Compression:" />
+        <TextBlock Classes="stacked" Text="Compression:" />
         <ComboBox x:Name="comboboxCompression"
                   Grid.Row="1"
                   HorizontalAlignment="Stretch"

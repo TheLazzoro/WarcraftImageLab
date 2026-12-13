@@ -1,0 +1,783 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:cc="using:WarcraftImageLab.CustomComponents">
+
+    <!--
+        Control themes that replicate the look of the original WPF version of the app:
+        WPF's Aero2 theme (the default on Windows 10/11) plus the app's own WPF styles.
+        Colors and sizes are taken from Aero2 and checked against screenshots of the WPF build.
+    -->
+
+    <!-- ===================== CheckBox (Aero2) ===================== -->
+    <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="BorderBrush" Value="#FF707070" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4,-1,0,0" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent" ColumnDefinitions="Auto,*">
+                    <Border Name="checkBoxBorder"
+                            Margin="1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                        <!-- 12x11: the check glyph (9.97 x 9.1) plus its 1px margin, as WPF lays it out -->
+                        <Grid Name="markGrid" Width="12" Height="11">
+                            <Path Name="optionMark"
+                                  Margin="1"
+                                  Data="F1 M9.97498,1.22334 L4.6983,9.09834 L4.52164,9.09834 L0,5.19331 L1.27664,3.52165 L4.255,6.08833 L8.33331,0 L9.97498,1.22334 Z"
+                                  Fill="#FF212121"
+                                  Opacity="0"
+                                  Stretch="None" />
+                            <Rectangle Name="indeterminateMark"
+                                       Margin="2"
+                                       Fill="#FF212121"
+                                       Opacity="0" />
+                        </Grid>
+                    </Border>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Grid.Column="1"
+                                      Margin="{TemplateBinding Padding}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      RecognizesAccessKey="True" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#checkBoxBorder">
+            <Setter Property="Background" Value="#FFF3F9FF" />
+            <Setter Property="BorderBrush" Value="#FF5593FF" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#checkBoxBorder">
+            <Setter Property="Background" Value="#FFD9ECFF" />
+            <Setter Property="BorderBrush" Value="#FF3C77DD" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#checkBoxBorder">
+            <Setter Property="Background" Value="#FFE6E6E6" />
+            <Setter Property="BorderBrush" Value="#FFBCBCBC" />
+        </Style>
+        <Style Selector="^:disabled /template/ Path#optionMark">
+            <Setter Property="Fill" Value="#FF707070" />
+        </Style>
+        <Style Selector="^:disabled /template/ Rectangle#indeterminateMark">
+            <Setter Property="Fill" Value="#FF707070" />
+        </Style>
+        <Style Selector="^:checked /template/ Path#optionMark">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="^:indeterminate /template/ Rectangle#indeterminateMark">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ===================== RadioButton (Aero2) ===================== -->
+    <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton">
+        <Setter Property="Background" Value="#FFFFFFFF" />
+        <Setter Property="BorderBrush" Value="#FF333333" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4,-1,0,0" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent" ColumnDefinitions="Auto,*">
+                    <Border Name="radioButtonBorder"
+                            Margin="1,1,2,1"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="100"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                        <Grid Name="markGrid" Margin="2">
+                            <Ellipse Name="optionMark"
+                                     MinWidth="6"
+                                     MinHeight="6"
+                                     Fill="#FF212121"
+                                     Opacity="0" />
+                        </Grid>
+                    </Border>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Grid.Column="1"
+                                      Margin="{TemplateBinding Padding}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      RecognizesAccessKey="True" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#radioButtonBorder">
+            <Setter Property="Background" Value="#FFF3F9FF" />
+            <Setter Property="BorderBrush" Value="#FF5593FF" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#radioButtonBorder">
+            <Setter Property="Background" Value="#FFD9ECFF" />
+            <Setter Property="BorderBrush" Value="#FF3C77DD" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#radioButtonBorder">
+            <Setter Property="Background" Value="#FFE6E6E6" />
+            <Setter Property="BorderBrush" Value="#FFBCBCBC" />
+        </Style>
+        <Style Selector="^:disabled /template/ Ellipse#optionMark">
+            <Setter Property="Fill" Value="#FF707070" />
+        </Style>
+        <Style Selector="^:checked /template/ Ellipse#optionMark">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ===================== Slider (Aero2, horizontal) ===================== -->
+    <ControlTheme x:Key="ClassicTransparentRepeatButton" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ClassicSliderThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="#FFF0F0F0" />
+        <Setter Property="BorderBrush" Value="#FFACACAC" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="#FFDCECFC" />
+            <Setter Property="BorderBrush" Value="#FF7EB4EA" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="#FFDAECFC" />
+            <Setter Property="BorderBrush" Value="#FF569DE5" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="#FFF0F0F0" />
+            <Setter Property="BorderBrush" Value="#FFD9D9D9" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="{TemplateBinding Background}" RowDefinitions="Auto,18,Auto">
+                    <Border Name="TrackBackground"
+                            Grid.Row="1"
+                            Height="4"
+                            Margin="5,0"
+                            VerticalAlignment="Center"
+                            Background="#FFE7EAEA"
+                            BorderBrush="#FFD6D6D6"
+                            BorderThickness="1" />
+                    <Track Name="PART_Track"
+                           Grid.Row="1"
+                           Orientation="Horizontal"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}"
+                           IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                        <Track.DecreaseButton>
+                            <RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource ClassicTransparentRepeatButton}" />
+                        </Track.DecreaseButton>
+                        <Track.IncreaseButton>
+                            <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource ClassicTransparentRepeatButton}" />
+                        </Track.IncreaseButton>
+                        <Thumb Name="thumb"
+                               Width="11"
+                               Height="18"
+                               VerticalAlignment="Center"
+                               Theme="{StaticResource ClassicSliderThumb}" />
+                    </Track>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- ===================== ComboBox (the app's WPF template) ===================== -->
+    <ControlTheme x:Key="{x:Type ComboBoxItem}" TargetType="ComboBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="4,1" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="#1F26A0DA" />
+            <Setter Property="BorderBrush" Value="#A826A0DA" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="#3D26A0DA" />
+            <Setter Property="BorderBrush" Value="#FF26A0DA" />
+        </Style>
+        <Style Selector="^:selected:pointerover">
+            <Setter Property="Background" Value="#2E0080FF" />
+            <Setter Property="BorderBrush" Value="#99006CD9" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox">
+        <Setter Property="Background" Value="#333" />
+        <Setter Property="BorderBrush" Value="#181818" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="5,3,23,3" />
+        <Setter Property="MaxDropDownHeight" Value="504" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Name="root" ColumnDefinitions="*,20">
+                    <Border Name="Border"
+                            Grid.ColumnSpan="2"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" />
+                    <Border Name="ButtonBorder"
+                            Grid.Column="1"
+                            Margin="1"
+                            Background="#333" />
+                    <Path Name="Arrow"
+                          Grid.Column="1"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Data="M0,0 L0,2 L4,6 L8,2 L8,0 L4,4 z"
+                          Fill="#444" />
+                    <ContentPresenter Name="ContentSite"
+                                      Grid.ColumnSpan="2"
+                                      Margin="{TemplateBinding Padding}"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Center"
+                                      IsHitTestVisible="False"
+                                      Content="{TemplateBinding SelectionBoxItem}"
+                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
+                    <Popup Name="PART_Popup"
+                           IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                           Placement="BottomEdgeAlignedLeft"
+                           PlacementTarget="root"
+                           IsLightDismissEnabled="True"
+                           MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                           MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                        <!--
+                            Same structure as the WPF template: the scroll viewer is a sibling of the border, not inside it.
+                            WPF popups are layered windows, which Windows renders with grayscale text anti-aliasing.
+                        -->
+                        <Grid Name="DropDown" TextOptions.TextRenderingMode="Antialias">
+                            <Border Name="DropDownBorder"
+                                    Margin="0,1,0,0"
+                                    Background="#333"
+                                    BorderBrush="#181818"
+                                    BorderThickness="1" />
+                            <ScrollViewer Margin="4"
+                                          HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                        </Grid>
+                    </Popup>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Border">
+            <Setter Property="Background" Value="#222" />
+        </Style>
+        <Style Selector="^:dropdownopen /template/ Border#Border">
+            <Setter Property="Background" Value="#222" />
+        </Style>
+        <Style Selector="^:dropdownopen /template/ Border#ButtonBorder">
+            <Setter Property="Background" Value="#aaa" />
+        </Style>
+        <Style Selector="^:dropdownopen /template/ Path#Arrow">
+            <Setter Property="Fill" Value="#111" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#Border">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#ButtonBorder">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="^:disabled /template/ Path#Arrow">
+            <Setter Property="Fill" Value="#999" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ===================== TextBox (Aero2 with the app's colors) ===================== -->
+    <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+        <Setter Property="Background" Value="#333" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="BorderBrush" Value="#FFABADB3" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="2,0" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="CaretBrush" Value="White" />
+        <Setter Property="SelectionBrush" Value="#660078D7" />
+        <Setter Property="SelectionForegroundBrush" Value="White" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Cursor" Value="IBeam" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                    <ScrollViewer Name="PART_ScrollViewer"
+                                  Padding="{TemplateBinding Padding}"
+                                  HorizontalScrollBarVisibility="Hidden"
+                                  VerticalScrollBarVisibility="Hidden">
+                        <TextPresenter Name="PART_TextPresenter"
+                                       MaxHeight="15.96"
+                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                       Text="{TemplateBinding Text, Mode=TwoWay}"
+                                       CaretIndex="{TemplateBinding CaretIndex}"
+                                       SelectionStart="{TemplateBinding SelectionStart}"
+                                       SelectionEnd="{TemplateBinding SelectionEnd}"
+                                       TextAlignment="{TemplateBinding TextAlignment}"
+                                       TextWrapping="{TemplateBinding TextWrapping}"
+                                       LineHeight="{TemplateBinding LineHeight}"
+                                       LetterSpacing="{TemplateBinding LetterSpacing}"
+                                       PasswordChar="{TemplateBinding PasswordChar}"
+                                       RevealPassword="{TemplateBinding RevealPassword}"
+                                       SelectionBrush="{TemplateBinding SelectionBrush}"
+                                       SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                       CaretBrush="{TemplateBinding CaretBrush}" />
+                    </ScrollViewer>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#border">
+            <Setter Property="BorderBrush" Value="#FF7EB4EA" />
+        </Style>
+        <Style Selector="^:focus /template/ Border#border">
+            <Setter Property="BorderBrush" Value="#FF569DE5" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.56" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ===================== ScrollBar (Aero2) ===================== -->
+    <ControlTheme x:Key="ClassicScrollBarLineButton" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Background" Value="#FFF0F0F0" />
+        <Setter Property="BorderBrush" Value="#FFF0F0F0" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="1" />
+        <!-- At rest the arrows look #9F9F9F in WPF (its #606060 glyph is heavily anti-aliased) -->
+        <Setter Property="Foreground" Value="#FF9F9F9F" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      HorizontalContentAlignment="Stretch"
+                                      VerticalContentAlignment="Stretch" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ClassicScrollBarThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="#FFCDCDCD" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="#FFA6A6A6" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="#FF606060" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+        <Setter Property="Background" Value="#FFF0F0F0" />
+        <Setter Property="BorderBrush" Value="#FFF0F0F0" />
+        <Setter Property="AllowAutoHide" Value="False" />
+
+        <Style Selector="^:vertical">
+            <Setter Property="Width" Value="17" />
+            <Setter Property="BorderThickness" Value="1,0" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid RowDefinitions="17,*,17">
+                        <Border Grid.Row="0" Grid.RowSpan="3" Background="{TemplateBinding Background}" />
+                        <Border Grid.Row="1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" />
+                        <RepeatButton Name="PART_LineUpButton" Classes="line" Theme="{StaticResource ClassicScrollBarLineButton}">
+                            <Path Margin="3,4,3,3"
+                                  Stretch="Uniform"
+                                  Data="M 0,4 C0,4 0,6 0,6 0,6 3.5,2.5 3.5,2.5 3.5,2.5 7,6 7,6 7,6 7,4 7,4 7,4 3.5,0.5 3.5,0.5 3.5,0.5 0,4 0,4 z"
+                                  Fill="{Binding $parent[RepeatButton].Foreground}" />
+                        </RepeatButton>
+                        <Track Name="PART_Track"
+                               Grid.Row="1"
+                               Orientation="Vertical"
+                               IsDirectionReversed="True"
+                               Minimum="{TemplateBinding Minimum}"
+                               Maximum="{TemplateBinding Maximum}"
+                               Value="{TemplateBinding Value, Mode=TwoWay}"
+                               ViewportSize="{TemplateBinding ViewportSize}"
+                               DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+                            <Track.DecreaseButton>
+                                <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource ClassicTransparentRepeatButton}" />
+                            </Track.DecreaseButton>
+                            <Track.IncreaseButton>
+                                <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource ClassicTransparentRepeatButton}" />
+                            </Track.IncreaseButton>
+                            <Thumb Theme="{StaticResource ClassicScrollBarThumb}" />
+                        </Track>
+                        <RepeatButton Name="PART_LineDownButton" Grid.Row="2" Classes="line" Theme="{StaticResource ClassicScrollBarLineButton}">
+                            <Path Margin="3,4,3,3"
+                                  Stretch="Uniform"
+                                  Data="M 0,2.5 C0,2.5 0,0.5 0,0.5 0,0.5 3.5,4 3.5,4 3.5,4 7,0.5 7,0.5 7,0.5 7,2.5 7,2.5 7,2.5 3.5,6 3.5,6 3.5,6 0,2.5 0,2.5 z"
+                                  Fill="{Binding $parent[RepeatButton].Foreground}" />
+                        </RepeatButton>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="^:horizontal">
+            <Setter Property="Height" Value="17" />
+            <Setter Property="BorderThickness" Value="0,1" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ColumnDefinitions="17,*,17">
+                        <Border Grid.Column="0" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" />
+                        <Border Grid.Column="1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" />
+                        <RepeatButton Name="PART_LineUpButton" Classes="line" Theme="{StaticResource ClassicScrollBarLineButton}">
+                            <Path Margin="3"
+                                  Stretch="Uniform"
+                                  Data="M 3.18,7 C3.18,7 5,7 5,7 5,7 1.81,3.5 1.81,3.5 1.81,3.5 5,0 5,0 5,0 3.18,0 3.18,0 3.18,0 0,3.5 0,3.5 0,3.5 3.18,7 3.18,7 z"
+                                  Fill="{Binding $parent[RepeatButton].Foreground}" />
+                        </RepeatButton>
+                        <Track Name="PART_Track"
+                               Grid.Column="1"
+                               Orientation="Horizontal"
+                               Minimum="{TemplateBinding Minimum}"
+                               Maximum="{TemplateBinding Maximum}"
+                               Value="{TemplateBinding Value, Mode=TwoWay}"
+                               ViewportSize="{TemplateBinding ViewportSize}"
+                               DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+                            <Track.DecreaseButton>
+                                <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource ClassicTransparentRepeatButton}" />
+                            </Track.DecreaseButton>
+                            <Track.IncreaseButton>
+                                <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource ClassicTransparentRepeatButton}" />
+                            </Track.IncreaseButton>
+                            <Thumb Theme="{StaticResource ClassicScrollBarThumb}" />
+                        </Track>
+                        <RepeatButton Name="PART_LineDownButton" Grid.Column="2" Classes="line" Theme="{StaticResource ClassicScrollBarLineButton}">
+                            <Path Margin="3"
+                                  Stretch="Uniform"
+                                  Data="M 1.81,7 C1.81,7 0,7 0,7 0,7 3.18,3.5 3.18,3.5 3.18,3.5 0,0 0,0 0,0 1.81,0 1.81,0 1.81,0 5,3.5 5,3.5 5,3.5 1.81,7 1.81,7 z"
+                                  Fill="{Binding $parent[RepeatButton].Foreground}" />
+                        </RepeatButton>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!-- In Aero2 the arrows only become active while the pointer is over the scroll bar. -->
+        <Style Selector="^:pointerover /template/ RepeatButton.line">
+            <Setter Property="Foreground" Value="#FF606060" />
+        </Style>
+        <Style Selector="^:pointerover /template/ RepeatButton.line:pointerover">
+            <Setter Property="Background" Value="#FFDADADA" />
+            <Setter Property="BorderBrush" Value="#FFDADADA" />
+            <Setter Property="Foreground" Value="#FF000000" />
+        </Style>
+        <Style Selector="^:pointerover /template/ RepeatButton.line:pressed">
+            <Setter Property="Background" Value="#FF606060" />
+            <Setter Property="BorderBrush" Value="#FF606060" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ===================== ScrollViewer (classic, scroll bars beside the content) ===================== -->
+    <ControlTheme x:Key="{x:Type ScrollViewer}" TargetType="ScrollViewer">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="*,Auto">
+                    <ScrollContentPresenter Name="PART_ContentPresenter"
+                                            Background="{TemplateBinding Background}"
+                                            Padding="{TemplateBinding Padding}" />
+                    <ScrollBar Name="PART_HorizontalScrollBar" Grid.Row="1" Orientation="Horizontal" />
+                    <ScrollBar Name="PART_VerticalScrollBar" Grid.Column="1" Orientation="Vertical" />
+                    <Panel Grid.Row="1" Grid.Column="1" Background="#FFF0F0F0" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- Scroll viewer for GridListBox: column header row on top, vertical scroll bar alongside header and items. -->
+    <ControlTheme x:Key="ClassicGridScrollViewer" TargetType="ScrollViewer">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,*,Auto">
+                    <ContentPresenter Grid.Row="0"
+                                      Margin="2,0,2,0"
+                                      Content="{TemplateBinding Tag}" />
+                    <ScrollContentPresenter Name="PART_ContentPresenter"
+                                            Grid.Row="1"
+                                            Background="{TemplateBinding Background}"
+                                            Padding="{TemplateBinding Padding}" />
+                    <ScrollBar Name="PART_HorizontalScrollBar" Grid.Row="2" Orientation="Horizontal" />
+                    <ScrollBar Name="PART_VerticalScrollBar" Grid.Column="1" Grid.RowSpan="2" Orientation="Vertical" />
+                    <Panel Grid.Row="2" Grid.Column="1" Background="#FFF0F0F0" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- ===================== GridListBox / ListBoxItem (WPF ListView + the app's item style) ===================== -->
+    <ControlTheme x:Key="{x:Type cc:GridListBox}" TargetType="cc:GridListBox">
+        <Setter Property="Background" Value="#777" />
+        <Setter Property="BorderBrush" Value="#FF828790" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <ScrollViewer Name="PART_ScrollViewer"
+                                  Theme="{StaticResource ClassicGridScrollViewer}"
+                                  Tag="{TemplateBinding Header}"
+                                  HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                  VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                        <ItemsPresenter Name="PART_ItemsPresenter"
+                                        ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </ScrollViewer>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!--
+        WPF ListViewItem rows are a 15.6px text line plus a 1px gap (16.6px), positioned without
+        layout rounding. Rounding is turned off inside the items so rows land at the same positions.
+    -->
+    <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0,0,0,1" />
+        <Setter Property="UseLayoutRounding" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Name="PART_ContentPresenter"
+                                  Background="{TemplateBinding Background}"
+                                  Padding="{TemplateBinding Padding}"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="#888" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="#999" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ===================== GroupBox (Aero2 GroupBox with the app's 0.4 border) ===================== -->
+    <ControlTheme x:Key="GroupBox" TargetType="HeaderedContentControl">
+        <!-- Background is only used to cut the border line behind the header. -->
+        <Setter Property="Background" Value="#4B4B4B" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="6,Auto,*,6" RowDefinitions="Auto,Auto,*,6">
+                    <Border Grid.Row="1"
+                            Grid.RowSpan="3"
+                            Grid.ColumnSpan="4"
+                            BorderBrush="#A9ADAF"
+                            BorderThickness="1"
+                            CornerRadius="3">
+                        <Border BorderBrush="#8F8F8F"
+                                BorderThickness="1,0,1,1"
+                                CornerRadius="2" />
+                    </Border>
+                    <Border Grid.Column="1"
+                            Grid.RowSpan="2"
+                            Margin="1,0,-1,0"
+                            Background="{TemplateBinding Background}" />
+                    <Border Name="Header"
+                            Grid.Column="1"
+                            Grid.RowSpan="2"
+                            Padding="3,1,3,0">
+                        <ContentPresenter Content="{TemplateBinding Header}" />
+                    </Border>
+                    <ContentPresenter Grid.Row="2"
+                                      Grid.Column="1"
+                                      Grid.ColumnSpan="2"
+                                      Margin="{TemplateBinding Padding}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- ===================== ProgressBar (Aero2) ===================== -->
+    <ControlTheme x:Key="{x:Type ProgressBar}" TargetType="ProgressBar">
+        <Setter Property="Background" Value="#FFE6E6E6" />
+        <Setter Property="BorderBrush" Value="#FFBCBCBC" />
+        <Setter Property="Foreground" Value="#FF06B025" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Template">
+            <!-- As in Aero2, the indicator is drawn on top of the border, not inside it. -->
+            <ControlTemplate>
+                <Panel>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" />
+                    <Border Name="PART_Indicator"
+                            HorizontalAlignment="Left"
+                            Background="{TemplateBinding Foreground}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- ===================== ContextMenu / MenuItem (Aero2 with the app's colors) ===================== -->
+    <ControlTheme x:Key="{x:Type ContextMenu}" TargetType="ContextMenu">
+        <Setter Property="Background" Value="#444" />
+        <Setter Property="BorderBrush" Value="#FF999999" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Margin="-2,0,0,0" Background="#444" />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border TextOptions.TextRenderingMode="Antialias"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <ItemsPresenter Name="PART_ItemsPresenter"
+                                    ItemsPanel="{TemplateBinding ItemsPanel}"
+                                    KeyboardNavigation.TabNavigation="Continue" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="templateRoot"
+                        Height="22"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                    <Grid Margin="-1" ColumnDefinitions="22,13,*,30,20">
+                        <ContentPresenter Name="PART_HeaderPresenter"
+                                          Grid.Column="2"
+                                          VerticalAlignment="Center"
+                                          Content="{TemplateBinding Header}"
+                                          ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      RecognizesAccessKey="True" />
+                        <Popup Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
+                               Placement="RightEdgeAlignedTop"
+                               IsLightDismissEnabled="False">
+                            <Border Background="#444">
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="#3D26A0DA" />
+            <Setter Property="BorderBrush" Value="#FF26A0DA" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="#3D26A0DA" />
+            <Setter Property="BorderBrush" Value="#FF26A0DA" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+    </ControlTheme>
+
+    <!-- ===================== ToolTip (Aero2 with the app's background) ===================== -->
+    <ControlTheme x:Key="{x:Type ToolTip}" TargetType="ToolTip">
+        <Setter Property="Background" Value="#444" />
+        <Setter Property="BorderBrush" Value="#FF767676" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="5,1,6,1" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border TextOptions.TextRenderingMode="Antialias"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

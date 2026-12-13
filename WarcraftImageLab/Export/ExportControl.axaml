@@ -12,7 +12,7 @@
                                 Margin="5,5,10,5">
 
             <Grid x:Name="gridGroupBox"
-                  RowDefinitions="30,25,40,25,70,Auto,25,22">
+                  RowDefinitions="30,25,40,25,70,20,25,22">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" MinWidth="150" />
                     <ColumnDefinition Width="50" />

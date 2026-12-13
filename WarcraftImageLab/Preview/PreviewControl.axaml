@@ -23,8 +23,7 @@
         <CheckBox x:Name="checkBoxTransparency"
                   Content="View Transparency"
                   HorizontalAlignment="Right"
-                  VerticalAlignment="Top"
-                  Margin="10,5,10,0"
+                  Margin="10"
                   IsChecked="True"
                   Click="checkBoxTransparency_Click" />
 

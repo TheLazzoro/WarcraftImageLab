@@ -4,7 +4,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              x:Class="WarcraftImageLab.Export.SettingsBLPControl">
-    <Grid ColumnDefinitions="*,80"
+    <!-- Top-aligned: Avalonia would hand spare height to the Auto rows; WPF leaves it below the last row. -->
+    <Grid VerticalAlignment="Top" ColumnDefinitions="*,80"
           RowDefinitions="Auto,Auto,Auto,Auto">
 
         <ComboBox x:Name="comboboxBlpType"
@@ -12,6 +13,7 @@
                   SelectionChanged="comboboxBlpType_SelectionChanged" />
 
         <TextBlock x:Name="textblockQuality"
+                   Classes="stacked"
                    Grid.Row="1"
                    Text="Image Quality:"
                    Margin="0,10,0,10" />
@@ -24,6 +26,7 @@
                 Margin="0,0,20,0"
                 ValueChanged="sliderQuality_ValueChanged" />
         <TextBlock x:Name="textblockPalette"
+                   Classes="stacked"
                    Grid.Row="1"
                    Text="Color Palette:"
                    Margin="0,10,0,10" />
@@ -37,14 +40,12 @@
                 ValueChanged="sliderPalette_ValueChanged" />
         <TextBlock x:Name="textblockQualityNumber"
                    Grid.Column="1"
-                   Grid.Row="2"
-                   VerticalAlignment="Center" />
+                   Grid.Row="2" />
 
         <StackPanel Orientation="Horizontal"
                     Grid.Row="3"
                     Margin="0,10,0,0">
-            <TextBlock Text="Mipmap Count:"
-                       VerticalAlignment="Center" />
+            <TextBlock Text="Mipmap Count:" />
             <TextBox x:Name="textboxMipmapCount"
                      Width="50"
                      Margin="5,0,0,0"

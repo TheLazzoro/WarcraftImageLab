@@ -1,4 +1,5 @@
 ﻿using Avalonia;
+using WarcraftImageLab.CustomComponents;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -20,8 +21,7 @@ namespace WarcraftImageLab
             settings = Settings.Load();
             WindowStartupLocation = WindowStartupLocation.Manual;
             Position = new PixelPoint(settings.WindowX, settings.WindowY);
-            Width = settings.WindowWidth;
-            Height = settings.WindowHeight;
+            WindowSize.SetOuterSize(this, settings.WindowWidth, settings.WindowHeight);
 
             AddHandler(DragDrop.DragOverEvent, Window_DragOver);
             AddHandler(DragDrop.DropEvent, Window_Drop);
@@ -95,8 +95,9 @@ namespace WarcraftImageLab
         {
             settings.WindowX = Position.X;
             settings.WindowY = Position.Y;
-            settings.WindowWidth = (int)ClientSize.Width;
-            settings.WindowHeight = (int)ClientSize.Height;
+            Size outerSize = WindowSize.GetOuterSize(this);
+            settings.WindowWidth = (int)outerSize.Width;
+            settings.WindowHeight = (int)outerSize.Height;
             Settings.Save();
         }
     }

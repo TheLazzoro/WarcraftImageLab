@@ -4,9 +4,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
              x:Class="WarcraftImageLab.Export.SettingsJpgControl">
-    <Grid ColumnDefinitions="*,30"
+    <!-- Top-aligned: Avalonia would hand spare height to the Auto rows; WPF leaves it below the last row. -->
+    <Grid VerticalAlignment="Top" ColumnDefinitions="*,30"
           RowDefinitions="Auto,Auto">
-        <TextBlock Text="Image Quality" />
+        <TextBlock Classes="stacked" Text="Image Quality" />
 
         <Slider x:Name="sliderQuality"
                 Grid.Row="1"
@@ -18,7 +19,6 @@
                 ValueChanged="sliderQuality_ValueChanged" />
         <TextBlock x:Name="textblockQuality"
                    Grid.Column="1"
-                   Grid.Row="1"
-                   VerticalAlignment="Center" />
+                   Grid.Row="1" />
     </Grid>
 </UserControl>

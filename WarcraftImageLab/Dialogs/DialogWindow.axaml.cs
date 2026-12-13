@@ -1,4 +1,5 @@
 ﻿using Avalonia.Controls;
+using WarcraftImageLab.CustomComponents;
 using Avalonia.Interactivity;
 
 namespace WarcraftImageLab.Dialogs
@@ -18,6 +19,7 @@ namespace WarcraftImageLab.Dialogs
         public DialogWindow(string title, string message)
         {
             InitializeComponent();
+            WindowSize.SetOuterSize(this, 370, 170); // Outer size of the WPF window
 
             this.Title = title;
             this.textBlockMessage.Text = message;

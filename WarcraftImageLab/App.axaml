@@ -1,54 +1,29 @@
 ﻿<Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="WarcraftImageLab.App"
-             RequestedThemeVariant="Dark">
+             RequestedThemeVariant="Light">
 
+    <!--
+        The Light variant gives the standard light Windows title bars, like the WPF version.
+        All controls the app uses get classic (WPF Aero2) control themes from Themes/Classic.axaml.
+    -->
     <Application.Resources>
-
-        <!-- Fluent theme overrides: text boxes -->
-        <SolidColorBrush x:Key="TextControlBackground" Color="#333" />
-        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#3A3A3A" />
-        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#333" />
-        <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#2A2A2A" />
-        <SolidColorBrush x:Key="TextControlForeground" Color="White" />
-        <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="White" />
-        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="White" />
-
-        <!-- Fluent theme overrides: combo boxes -->
-        <SolidColorBrush x:Key="ComboBoxBackground" Color="#333" />
-        <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#222" />
-        <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#222" />
-        <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#181818" />
-        <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#333" />
-
-        <!-- Replacement for WPF's GroupBox -->
-        <ControlTheme x:Key="GroupBox" TargetType="HeaderedContentControl">
-            <Setter Property="Background" Value="#4B4B4B" />
-            <Setter Property="BorderBrush" Value="#8C8C8C" />
-            <Setter Property="Template">
-                <ControlTemplate>
-                    <Grid RowDefinitions="Auto,*">
-                        <Border Grid.RowSpan="2"
-                                Margin="0,8,0,0"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="3" />
-                        <Border Margin="8,0,0,0"
-                                Padding="3,0"
-                                HorizontalAlignment="Left"
-                                Background="{TemplateBinding Background}">
-                            <ContentPresenter Content="{TemplateBinding Header}" />
-                        </Border>
-                        <ContentPresenter Grid.Row="1"
-                                          Margin="6,4,6,6"
-                                          Content="{TemplateBinding Content}"
-                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
-                    </Grid>
-                </ControlTemplate>
-            </Setter>
-        </ControlTheme>
-
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Themes/Classic.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
+
+    <!--
+        WPF shows string content (button captions, check box labels, combo box items, headers)
+        through a TextBlock, so the TextBlock styles below apply to it. Do the same here.
+    -->
+    <Application.DataTemplates>
+        <DataTemplate x:DataType="x:String">
+            <TextBlock Text="{Binding}" />
+        </DataTemplate>
+    </Application.DataTemplates>
 
     <Application.Styles>
         <FluentTheme />
@@ -60,6 +35,42 @@
             <Setter Property="FontSize" Value="13" />
         </Style>
         <Style Selector="TextBlock:disabled">
+            <Setter Property="Foreground" Value="#777" />
+        </Style>
+        <!--
+            WPF lays out a Bahnschrift 13 line as 15.6px (line spacing 1.2); Avalonia measures it as
+            about 16.25px and rounds that up to 17. Capping single-line text keeps every control below
+            a label on the same pixel row as in WPF. Glyphs are not clipped. Text stays top-aligned
+            when its slot is taller, like WPF.
+        -->
+        <Style Selector="TextBlock[TextWrapping=NoWrap]">
+            <Setter Property="MaxHeight" Value="15.6" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <!--
+            A label with a control stacked directly below it: WPF places that control on the pixel row
+            15px below the label's top, while 15.6 rounds up to 16 here.
+        -->
+        <Style Selector="TextBlock.stacked">
+            <Setter Property="MaxHeight" Value="15" />
+        </Style>
+        <!-- List rows are laid out without rounding, like WPF (see the ListBoxItem theme). -->
+        <Style Selector="ListBoxItem :is(Layoutable)">
+            <Setter Property="UseLayoutRounding" Value="False" />
+        </Style>
+
+        <!--
+            Text content of buttons, check boxes, combo boxes, menu items etc.
+            In WPF this text is a TextBlock and gets the style above; Avalonia's ContentPresenter
+            draws string content itself, so it needs the same text settings.
+        -->
+        <Style Selector="ContentPresenter">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontFamily" Value="Bahnschrift" />
+            <Setter Property="FontWeight" Value="Light" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="ContentPresenter:disabled">
             <Setter Property="Foreground" Value="#777" />
         </Style>
 
@@ -116,49 +127,15 @@
             <Setter Property="Background" Value="#696969" />
         </Style>
 
-        <!-- Compact inputs, closer to the WPF sizes -->
-        <Style Selector="TextBox">
-            <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="4,1" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-        </Style>
-        <Style Selector="ComboBox">
-            <Setter Property="MinHeight" Value="0" />
-            <Setter Property="Padding" Value="6,2" />
-        </Style>
-        <Style Selector="CheckBox">
-            <Setter Property="MinHeight" Value="0" />
-        </Style>
-        <Style Selector="RadioButton">
-            <Setter Property="MinHeight" Value="0" />
-        </Style>
-
-        <!-- Lists (ListView in the WPF version) -->
-        <Style Selector="ListBox.list">
-            <Setter Property="Background" Value="#777" />
-        </Style>
-        <Style Selector="ListBox.list ListBoxItem">
-            <Setter Property="Padding" Value="0,1" />
-            <Setter Property="MinHeight" Value="0" />
-        </Style>
-        <Style Selector="ListBox.list ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#888" />
-        </Style>
-        <Style Selector="ListBox.list ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="#999" />
-        </Style>
+        <!-- Column header cell of a GridListBox (GridViewColumnHeader in the WPF version) -->
         <Style Selector="Border.listHeader">
             <Setter Property="Background" Value="#555" />
             <Setter Property="BorderBrush" Value="#D4D4D4" />
             <Setter Property="BorderThickness" Value="1,1,0,1" />
-            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="Padding" Value="2,0,2,0" />
         </Style>
-
-        <Style Selector="ToolTip">
-            <Setter Property="Background" Value="#444" />
-        </Style>
-        <Style Selector="ContextMenu">
-            <Setter Property="Background" Value="#444" />
+        <Style Selector="Border.listHeader > TextBlock">
+            <Setter Property="Margin" Value="0,0,0,1" />
         </Style>
     </Application.Styles>
 </Application>

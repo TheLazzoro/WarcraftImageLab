@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WarcraftImageLab.Export"
+        xmlns:cc="clr-namespace:WarcraftImageLab.CustomComponents"
         mc:Ignorable="d"
         x:Class="WarcraftImageLab.Export.ExportWindow"
         Title="Exporting"
@@ -36,38 +37,35 @@
                 Margin="0,0,5,0"
                 Click="btnShowOutputFolder_Click" />
 
-        <Grid Grid.Row="3"
-              Margin="5"
-              RowDefinitions="Auto,*">
-            <!-- Column headers -->
-            <Grid ColumnDefinitions="200,*">
-                <Border Classes="listHeader">
-                    <TextBlock Text="File" />
-                </Border>
-                <Border Classes="listHeader" Grid.Column="1" BorderThickness="1">
-                    <TextBlock Text="Error message" />
-                </Border>
-            </Grid>
-            <ListBox x:Name="listViewErrors"
-                     Classes="list"
-                     Grid.Row="1">
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="local:ListItemError">
-                        <Grid ColumnDefinitions="200,*"
-                              Background="Transparent"
-                              ToolTip.Tip="{Binding FullPath}">
-                            <TextBlock Text="{Binding FullPath}"
-                                       TextTrimming="CharacterEllipsis"
-                                       Margin="4,0" />
-                            <TextBlock Grid.Column="1"
-                                       Text="{Binding ErrorMsg}"
-                                       TextTrimming="CharacterEllipsis"
-                                       Margin="4,0" />
-                        </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </Grid>
+        <cc:GridListBox x:Name="listViewErrors"
+                        Grid.Row="3"
+                        Margin="5">
+            <cc:GridListBox.Header>
+                <Grid ColumnDefinitions="200,200,*">
+                    <Border Classes="listHeader">
+                        <TextBlock Text="File" />
+                    </Border>
+                    <Border Classes="listHeader" Grid.Column="1">
+                        <TextBlock Text="Error message" />
+                    </Border>
+                    <Border Classes="listHeader" Grid.Column="2" BorderThickness="1" />
+                </Grid>
+            </cc:GridListBox.Header>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:ListItemError">
+                    <Grid ColumnDefinitions="200,200"
+                          Background="Transparent">
+                        <TextBlock Text="{Binding FullPath}"
+                                   ClipToBounds="True"
+                                   Margin="6,0" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding ErrorMsg}"
+                                   ClipToBounds="True"
+                                   Margin="6,0" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </cc:GridListBox>
 
         <StackPanel Orientation="Horizontal"
                     Grid.Row="4"

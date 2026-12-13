@@ -65,7 +65,6 @@
                       Content="Resize"
                       Click="checkboxResize_Click" />
             <TextBlock Margin="20,0,0,0"
-                       VerticalAlignment="Center"
                        Text="Width:" />
             <customcomponents:TextBoxInteger x:Name="textboxWidth"
                                              IsEnabled="False"
@@ -73,7 +72,6 @@
                                              Margin="5,0,0,0"
                                              TextChanged="textboxWidth_TextChanged" />
             <TextBlock Margin="20,0,0,0"
-                       VerticalAlignment="Center"
                        Text="Height:" />
             <customcomponents:TextBoxInteger x:Name="textboxHeight"
                                              IsEnabled="False"
