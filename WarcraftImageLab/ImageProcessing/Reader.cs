@@ -1,13 +1,14 @@
 ﻿using BCnEncoder.Decoder;
+using BCnEncoder.Shared;
+using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
-using Svg;
+using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
+using Svg.Skia;
 using System;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Windows.Media;
 using War3Net.Drawing.Blp;
 using ImageFormat = WarcraftImageLab.ImageProcessing.Enums.ImageFormat;
 
@@ -15,16 +16,13 @@ namespace WarcraftImageLab.ImageProcessing.Read
 {
     public static class Reader
     {
-        private static BcDecoder bcDecoder = new BcDecoder();
+        private static readonly BcDecoder bcDecoder = new BcDecoder();
 
-        public static Bitmap ReadImageFile(string fullPath)
+        public static Image<Rgba32> ReadImageFile(string fullPath)
         {
-            Bitmap image;
-
             string extension = fullPath.Split('.').Last().ToUpper();
-            ImageFormat format;
-            bool validFile = Enum.TryParse(extension, out format);
-            if(!validFile)
+            bool validFile = Enum.TryParse(extension, out ImageFormat format);
+            if (!validFile)
             {
                 throw new Exception($"Invalid image format '{extension}'");
             }
@@ -32,107 +30,57 @@ namespace WarcraftImageLab.ImageProcessing.Read
             switch (format)
             {
                 case ImageFormat.JPG:
-                    image = ReadLegacy(fullPath);
-                    break;
                 case ImageFormat.JPEG:
-                    image = ReadLegacy(fullPath);
-                    break;
                 case ImageFormat.PNG:
-                    image = ReadLegacy(fullPath);
-                    break;
-                case ImageFormat.DDS:
-                    image = ReadDDS(fullPath);
-                    break;
-                case ImageFormat.BLP:
-                    image = ReadBLP(fullPath);
-                    break;
                 case ImageFormat.TGA:
-                    image = ReadTGA(fullPath);
-                    break;
                 case ImageFormat.BMP:
-                    image = ReadLegacy(fullPath);
-                    break;
                 case ImageFormat.WEBP:
-                    image = ReadWebP(fullPath);
-                    break;
                 case ImageFormat.TIFF:
-                    image = ReadLegacy(fullPath);
-                    break;
+                    return Image.Load<Rgba32>(fullPath);
+                case ImageFormat.DDS:
+                    return ReadDDS(fullPath);
+                case ImageFormat.BLP:
+                    return ReadBLP(fullPath);
                 case ImageFormat.SVG:
-                    image = ReadSVG(fullPath);
-                    break;
+                    return ReadSVG(fullPath);
                 case ImageFormat.CR2:
-                    image = ReadCR2(fullPath);
-                    break;
+                    return ReadCR2(fullPath);
                 default:
-                    image = null;
-                    break;
-            }
-
-            return image;
-        }
-
-        private static Bitmap ReadLegacy(string filePath)
-        {
-            using (FileStream fs = new FileStream(filePath, FileMode.Open))
-            {
-                Bitmap bitmap = new Bitmap(Image.FromStream(fs));
-                return bitmap;
+                    throw new Exception($"Invalid image format '{extension}'");
             }
         }
 
-        private static Bitmap ReadTGA(string filePath)
+        private static Image<Rgba32> ReadBLP(string filePath)
         {
-            SixLabors.ImageSharp.Image<Rgba32> image = SixLabors.ImageSharp.Image.Load<Rgba32>(filePath);
+            using BlpFile blpFile = new BlpFile(File.OpenRead(filePath));
 
-            return BitmapConverter.ToBitmap(image);
+            // The library does not determine what's BLP1 and BLP2 properly, so we pass the 'bgra' flag manually.
+            // The returned bytes are laid out as BGRA.
+            byte[] bytes = blpFile.GetPixels(0, out int width, out int height, blpFile._isBLP2); // 0 indicates first mipmap layer.
+
+            return Image.LoadPixelData<Bgra32>(bytes, width, height).CloneAs<Rgba32>();
         }
 
-        private static Bitmap ReadBLP(string filePath)
+        private static Image<Rgba32> ReadDDS(string filePath)
         {
-            FileStream fs = File.OpenRead(filePath);
-            BlpFile blpFile = new BlpFile(fs);
-            int width;
-            int height;
-            // The library does not determine what's BLP1 and BLP2 properly, so we manually set bool bgra in GetPixels depending on the checkbox.
-            byte[] bytes = blpFile.GetPixels(0, out width, out height, blpFile._isBLP2); // 0 indicates first mipmap layer. width and height are assigned width and height in GetPixels().
-            var actualImage = blpFile.GetBitmapSource(0);
-            int bytesPerPixel = (actualImage.Format.BitsPerPixel + 7) / 8;
-
-            Bitmap image = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
-
-            BitmapData bmpData = image.LockBits(
-                                 new Rectangle(0, 0, image.Width, image.Height),
-                                 ImageLockMode.WriteOnly, image.PixelFormat);
-
-            Marshal.Copy(bytes, 0, bmpData.Scan0, bytes.Length);
-            image.UnlockBits(bmpData);
-            blpFile.Dispose();
-            return image;
-        }
-
-        private static Bitmap ReadDDS(string filePath)
-        {
-            SixLabors.ImageSharp.Image<Rgba32> image = null;
             using FileStream fs = File.OpenRead(filePath);
-            image = bcDecoder.Decode(fs);
+            var pixels = bcDecoder.Decode2D(fs);
 
-            return BitmapConverter.ToBitmap(image);
+            var data = new ColorRgba32[pixels.Width * pixels.Height];
+            pixels.Span.CopyTo(data);
+
+            // ColorRgba32 has the same memory layout as Rgba32 (r, g, b, a bytes).
+            ReadOnlySpan<Rgba32> span = MemoryMarshal.Cast<ColorRgba32, Rgba32>(data);
+            return Image.LoadPixelData<Rgba32>(span, pixels.Width, pixels.Height);
         }
 
-        private static Bitmap ReadCR2(string filePath)
+        private static Image<Rgba32> ReadCR2(string filePath)
         {
-            int _bufferSize = 512 * 1024;
-            byte[] _buffer = new byte[_bufferSize];
-            ImageCodecInfo _jpgImageCodec = GetJpegCodec();
+            using FileStream fs = File.OpenRead(filePath);
+            using BinaryReader br = new BinaryReader(fs);
 
-
-            Bitmap bitmap = null;
-
-            FileStream fs = File.OpenRead(filePath);
             // Start address is at offset 0x62, file size at 0x7A, orientation at 0x6E
             fs.Seek(0x62, SeekOrigin.Begin);
-            BinaryReader br = new BinaryReader(fs);
             uint jpgStartPosition = br.ReadUInt32();  // 62
             br.ReadUInt32();  // 66
             br.ReadUInt32();  // 6A
@@ -142,63 +90,47 @@ namespace WarcraftImageLab.ImageProcessing.Read
             int fileSize = br.ReadInt32();  // 7A
 
             fs.Seek(jpgStartPosition, SeekOrigin.Begin);
+            byte[] jpgData = br.ReadBytes(fileSize);
 
-            var ps = new PartialStream(fs, jpgStartPosition, fileSize);
-            bitmap = new Bitmap(ps);
+            Image<Rgba32> image = Image.Load<Rgba32>(jpgData);
 
-            br.Close();
-            ps.Close();
-            fs.Close();
+            if (orientation == 8)
+                image.Mutate(x => x.Rotate(RotateMode.Rotate270));
+            else if (orientation == 6)
+                image.Mutate(x => x.Rotate(RotateMode.Rotate90));
 
-            try
-            {
-                if (_jpgImageCodec != null && (orientation == 8 || orientation == 6))
-                {
-                    if (orientation == 8)
-                        bitmap.RotateFlip(RotateFlipType.Rotate270FlipNone);
-                    else
-                        bitmap.RotateFlip(RotateFlipType.Rotate90FlipNone);
-                }
-            }
-            catch (Exception ex)
-            {
-                // Image Skipped
-            }
-
-
-            Bitmap bitmapCopy = new Bitmap(bitmap);
-
-            return bitmapCopy;
+            return image;
         }
 
-        private static ImageCodecInfo GetJpegCodec()
+        private static Image<Rgba32> ReadSVG(string filePath)
         {
-            foreach (ImageCodecInfo c in ImageCodecInfo.GetImageEncoders())
+            using var svg = new SKSvg();
+            SKPicture picture = svg.Load(filePath) ?? throw new Exception("Unable to read SVG file.");
+
+            int width = (int)Math.Ceiling(picture.CullRect.Width);
+            int height = (int)Math.Ceiling(picture.CullRect.Height);
+            if (width <= 0 || height <= 0)
             {
-                if (c.CodecName.ToLower().Contains("jpeg")
-                    || c.FilenameExtension.ToLower().Contains("*.jpg")
-                    || c.FormatDescription.ToLower().Contains("jpeg")
-                    || c.MimeType.ToLower().Contains("image/jpeg"))
-                    return c;
+                throw new Exception("SVG file has no size.");
             }
 
-            return null;
-        }
-
-        private static Bitmap ReadWebP(string filePath)
-        {
-            using (WebP webp = new WebP())
+            var info = new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+            using var bitmap = new SKBitmap(info);
+            using (var canvas = new SKCanvas(bitmap))
             {
-                Bitmap bitmap = webp.Load(filePath);
-                return bitmap;
+                canvas.Clear(SKColors.Transparent);
+                canvas.Translate(-picture.CullRect.Left, -picture.CullRect.Top);
+                canvas.DrawPicture(picture);
             }
-        }
 
-        private static Bitmap ReadSVG(string filePath)
-        {
-            var svgDocument = SvgDocument.Open(filePath);
-            Bitmap bitmap = svgDocument.Draw();
-            return bitmap;
+            ReadOnlySpan<byte> source = bitmap.GetPixelSpan();
+            int rowBytes = bitmap.RowBytes;
+            byte[] data = new byte[width * height * 4];
+            for (int y = 0; y < height; y++)
+            {
+                source.Slice(y * rowBytes, width * 4).CopyTo(data.AsSpan(y * width * 4));
+            }
+            return Image.LoadPixelData<Rgba32>(MemoryMarshal.Cast<byte, Rgba32>(data), width, height);
         }
     }
 }

@@ -6,13 +6,9 @@
 // ------------------------------------------------------------------------------
 
 using System;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Text;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
+using JpegLibrary;
 using War3Net.Common.Extensions;
 
 namespace War3Net.Drawing.Blp
@@ -168,47 +164,6 @@ namespace War3Net.Drawing.Blp
         public int MipMapCount => _mipMapCount;
 
         /// <summary>
-        /// Converts the BLP to a <see cref="BitmapSource"/>.
-        /// </summary>
-        /// <param name="mipMapLevel">The desired MipMap-Level. If the given level is invalid, the smallest available level is chosen.</param>
-        /// <returns>A new <see cref="BitmapSource"/> instance representing the BLP image.</returns>
-        public BitmapSource GetBitmapSource(int mipMapLevel = 0)
-        {
-            byte[] pixelData;
-
-            switch (_formatVersion)
-            {
-                case FileContent.JPG:
-                    // TODO: test whether or not using SkiaSharp to decode is faster
-                    var jpgData = GetJpegFileBytes(mipMapLevel);
-                    var decoder = new JpegBitmapDecoder(new MemoryStream(jpgData), BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.Default);
-                    
-                    // return decoder.Frames[0];
-
-                    var bitmap = decoder.Frames[0];
-                    var bytesPerPixel = (bitmap.Format.BitsPerPixel + 7) / 8;
-                    var stride = bitmap.PixelWidth * bytesPerPixel;
-
-                    pixelData = new byte[stride * bitmap.PixelHeight];
-                    bitmap.CopyPixels(pixelData, stride, 0);
-
-                    InvertChannelValues(pixelData);
-
-                    return BitmapSource.Create(bitmap.PixelWidth, bitmap.PixelHeight, bitmap.DpiX, bitmap.DpiY, bitmap.Format, null, pixelData, stride);
-
-                case FileContent.Direct:
-                    var bgra = _colorEncoding != 3;
-
-                    pixelData = GetPixelsDirect(mipMapLevel, out var width, out var height, bgra);
-
-                    return BitmapSource.Create(width, height, 96d, 96d, bgra ? PixelFormats.Bgra32 : PixelFormats.Rgb24, null, pixelData, width * 4);
-
-                default:
-                    throw new IndexOutOfRangeException();
-            }
-        }
-
-        /// <summary>
         /// Returns array of pixels in BGRA or RGBA order.
         /// </summary>
         /// <param name="mipMapLevel">The desired MipMap-Level. If the given level is invalid, the smallest available level is chosen.</param>
@@ -228,15 +183,31 @@ namespace War3Net.Drawing.Blp
             }
         }
 
+        /// <summary>
+        /// BLP1 JPEG content is a 4-component JPEG whose components are stored in BGRA order,
+        /// without any color transform. The raw (un-transformed) components are written straight
+        /// into the output buffer, which gives BGRA pixel data.
+        /// </summary>
         private byte[] GetPixelsJPG(int mipMapLevel, out int w, out int h)
         {
+            var jpgData = GetJpegFileBytes(mipMapLevel);
 
-            var bitmapSource = GetBitmapSource(mipMapLevel);
-            w = bitmapSource.PixelWidth;
-            h = bitmapSource.PixelHeight;
+            var decoder = new JpegDecoder();
+            decoder.SetInput(jpgData);
+            decoder.Identify();
 
-            var pixels = new byte[4 * w * h];
-            bitmapSource.CopyPixels(pixels, 4 * w, 0);
+            w = decoder.Width;
+            h = decoder.Height;
+            var componentCount = decoder.NumberOfComponents;
+            if (componentCount != 4)
+            {
+                throw new NotSupportedException($"Unsupported BLP JPEG component count: {componentCount}.");
+            }
+
+            var pixels = new byte[w * h * 4];
+            decoder.SetOutputWriter(new JpegBufferOutputWriter(w, h, componentCount, pixels));
+            decoder.Decode();
+
             return pixels;
         }
 
@@ -287,15 +258,6 @@ namespace War3Net.Drawing.Blp
                 var tmp = pixelData[i];
                 pixelData[i] = pixelData[i + 2];
                 pixelData[i + 2] = tmp;
-            }
-        }
-
-        // Assumes colour and alpha channels are all 8bpp.
-        private static void InvertChannelValues(byte[] pixelData)
-        {
-            for (var i = 0; i < pixelData.Length; i++)
-            {
-                pixelData[i] = (byte)(255 - pixelData[i]);
             }
         }
 

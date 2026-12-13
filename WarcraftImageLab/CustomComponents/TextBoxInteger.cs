@@ -1,31 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
+﻿using Avalonia.Controls;
+using System;
 
 namespace WarcraftImageLab.CustomComponents
 {
+    /// <summary>
+    /// A text box that only accepts whole numbers. Invalid input reverts to the last valid number.
+    /// </summary>
     public class TextBoxInteger : TextBox
     {
+        // Use the regular TextBox theme for this subclass.
+        protected override Type StyleKeyOverride => typeof(TextBox);
+
         public TextBoxInteger()
         {
-            Style style = this.FindResource("TextBoxStyle") as Style;
-            Style = style;
             TextChanged += TextBoxInteger_TextChanged;
         }
 
         int previousNumber = 1;
-        private void TextBoxInteger_TextChanged(object sender, TextChangedEventArgs e)
+        private void TextBoxInteger_TextChanged(object? sender, TextChangedEventArgs e)
         {
-            try
+            if (int.TryParse(Text, out int newNumber))
             {
-                int newNumber = int.Parse(Text);
                 previousNumber = newNumber;
             }
-            catch (Exception)
+            else
             {
                 Text = previousNumber.ToString();
             }

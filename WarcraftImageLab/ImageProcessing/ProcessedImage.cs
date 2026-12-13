@@ -1,18 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
 
 namespace WarcraftImageLab.ImageProcessing
 {
     public class ProcessedImage
     {
-        public Bitmap Image { get; }
+        public Image<Rgba32> Image { get; }
         public string FileName { get; }
 
-        public ProcessedImage(Bitmap image, string fileName)
+        public ProcessedImage(Image<Rgba32> image, string fileName)
         {
             Image = image;
             FileName = fileName;

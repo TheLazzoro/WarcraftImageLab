@@ -1,0 +1,91 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WarcraftImageLab.Export"
+        mc:Ignorable="d"
+        x:Class="WarcraftImageLab.Export.ExportWindow"
+        Title="Exporting"
+        Icon="/logo.ico"
+        Height="273" Width="540"
+        Background="#323232"
+        WindowStartupLocation="CenterOwner">
+    <Grid RowDefinitions="50,25,25,*,40">
+
+        <TextBlock x:Name="textblockProgress"
+                   Text="0/0"
+                   Margin="5"
+                   VerticalAlignment="Bottom" />
+        <TextBlock x:Name="textblockPercent"
+                   Text="0%"
+                   Margin="5"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Right" />
+        <ProgressBar x:Name="progressBar"
+                     Grid.Row="1"
+                     Margin="5" />
+        <TextBlock Text="Errors:"
+                   Grid.Row="2"
+                   Margin="6" />
+        <Button x:Name="btnShowOutputFolder"
+                Content="Show Output Folder"
+                Classes="orange"
+                Width="150"
+                Grid.Row="2"
+                HorizontalAlignment="Right"
+                Margin="0,0,5,0"
+                Click="btnShowOutputFolder_Click" />
+
+        <Grid Grid.Row="3"
+              Margin="5"
+              RowDefinitions="Auto,*">
+            <!-- Column headers -->
+            <Grid ColumnDefinitions="200,*">
+                <Border Classes="listHeader">
+                    <TextBlock Text="File" />
+                </Border>
+                <Border Classes="listHeader" Grid.Column="1" BorderThickness="1">
+                    <TextBlock Text="Error message" />
+                </Border>
+            </Grid>
+            <ListBox x:Name="listViewErrors"
+                     Classes="list"
+                     Grid.Row="1">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:ListItemError">
+                        <Grid ColumnDefinitions="200,*"
+                              Background="Transparent"
+                              ToolTip.Tip="{Binding FullPath}">
+                            <TextBlock Text="{Binding FullPath}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="4,0" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding ErrorMsg}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="4,0" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal"
+                    Grid.Row="4"
+                    HorizontalAlignment="Right">
+            <Button x:Name="btnStop"
+                    Classes="orange"
+                    Content="Stop"
+                    Width="75"
+                    Margin="5"
+                    Click="btnStop_Click" />
+            <Button x:Name="btnClose"
+                    Classes="orange"
+                    Content="Close"
+                    Width="75"
+                    Margin="5"
+                    IsEnabled="False"
+                    Click="btnClose_Click" />
+        </StackPanel>
+
+    </Grid>
+</Window>

@@ -1,0 +1,66 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:Class="WarcraftImageLab.Preview.PreviewControl">
+    <Grid RowDefinitions="45,*">
+
+        <StackPanel Orientation="Horizontal">
+            <Rectangle x:Name="rectColor"
+                       Fill="Black"
+                       Width="16"
+                       Height="16"
+                       Margin="10,10,0,0"
+                       VerticalAlignment="Top" />
+            <TextBlock x:Name="textColor"
+                       Margin="10,10,0,0"
+                       VerticalAlignment="Top"
+                       Text="R:0 G:0 B:0 A:0" />
+        </StackPanel>
+
+        <CheckBox x:Name="checkBoxTransparency"
+                  Content="View Transparency"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Top"
+                  Margin="10,5,10,0"
+                  IsChecked="True"
+                  Click="checkBoxTransparency_Click" />
+
+        <TextBlock x:Name="textBlockResolution"
+                   Text="Resolution:"
+                   Margin="10,30,0,0" />
+
+        <Rectangle x:Name="rectBackground"
+                   Grid.Row="1"
+                   UseLayoutRounding="True"
+                   Width="128"
+                   Height="128">
+            <Rectangle.Fill>
+                <ImageBrush TileMode="Tile"
+                            Stretch="Fill"
+                            DestinationRect="0,0,30,30"
+                            Source="/Resources/transparencytiles.PNG" />
+            </Rectangle.Fill>
+        </Rectangle>
+        <!-- Centered so the control takes the rendered image size; the transparency background follows it. -->
+        <Image x:Name="image"
+               Grid.Row="1"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               UseLayoutRounding="True"
+               Stretch="Uniform"
+               StretchDirection="DownOnly"
+               PointerPressed="image_PointerPressed"
+               SizeChanged="image_SizeChanged" />
+
+        <TextBlock x:Name="textBlockError"
+                   Grid.Row="1"
+                   Foreground="#f55"
+                   Margin="5"
+                   TextWrapping="Wrap"
+                   IsVisible="False" />
+
+    </Grid>
+</UserControl>

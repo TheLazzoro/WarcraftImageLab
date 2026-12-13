@@ -1,11 +1,7 @@
-﻿using System;
+﻿using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
+using SixLabors.ImageSharp.Processing;
 using System.Collections.Generic;
-using System.ComponentModel.Design.Serialization;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Media.Media3D;
 
 namespace WarcraftImageLab.ImageProcessing
 {
@@ -27,34 +23,27 @@ namespace WarcraftImageLab.ImageProcessing
         /// Selecting multiple wc3 borders results in multiple images,
         /// hence it returns a list.
         /// </summary>
-        public List<ProcessedImage> ApplyFilters(Bitmap image)
+        public List<ProcessedImage> ApplyFilters(Image<Rgba32> image)
         {
-            if (image == null)
-            {
-                return null;
-            }
-
             image = Resize(image);
             List<ProcessedImage> images = AddIconBorders(image);
 
             return images;
         }
 
-        private Bitmap Resize(Bitmap source)
+        private Image<Rgba32> Resize(Image<Rgba32> source)
         {
-            if(!settings.Resize)
+            if (!settings.Resize)
             {
                 return source;
             }
 
             int width = settings.WidthNew;
             int height = settings.HeightNew;
-            Size size = new Size(width, height);
-            Bitmap resized = new Bitmap(source, size);
-            return resized;
+            return source.Clone(x => x.Resize(width, height));
         }
 
-        private List<ProcessedImage> AddIconBorders(Bitmap source)
+        private List<ProcessedImage> AddIconBorders(Image<Rgba32> source)
         {
             List<ProcessedImage> list = new List<ProcessedImage>();
 
@@ -81,71 +70,69 @@ namespace WarcraftImageLab.ImageProcessing
 
             if (settings.BorderBTN && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.BTN);
+                Image<Rgba32> sourceCopy = source.Clone();
+                Image<Rgba32> border = processor.GetBorder(IconType.BTN);
                 AddIconBorderStandard(sourceCopy, border, IconType.BTN);
                 var processedImage = new ProcessedImage(sourceCopy, "BTN" + outputFileName);
                 list.Add(processedImage);
             }
             if (settings.BorderPAS && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.PAS);
+                Image<Rgba32> sourceCopy = source.Clone();
+                Image<Rgba32> border = processor.GetBorder(IconType.PAS);
                 AddIconBorderStandard(sourceCopy, border, IconType.PAS);
                 var processedImage = new ProcessedImage(sourceCopy, "PAS" + outputFileName);
                 list.Add(processedImage);
             }
             if (settings.BorderATC && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.ATC);
+                Image<Rgba32> sourceCopy = source.Clone();
+                Image<Rgba32> border = processor.GetBorder(IconType.ATC);
                 AddIconBorderStandard(sourceCopy, border, IconType.ATC);
                 var processedImage = new ProcessedImage(sourceCopy, "ATC" + outputFileName);
                 list.Add(processedImage);
             }
             if (settings.BorderInfocard && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.ATT);
-                sourceCopy = AddIconBorderUPG(sourceCopy, border);
-                var processedImage = new ProcessedImage(sourceCopy, "ATT" + outputFileName);
+                Image<Rgba32> border = processor.GetBorder(IconType.ATT);
+                Image<Rgba32> result = AddIconBorderUPG(source, border);
+                var processedImage = new ProcessedImage(result, "ATT" + outputFileName);
                 list.Add(processedImage);
             }
             if (settings.BorderInfocardUpgrade && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.UPG);
-                sourceCopy = AddIconBorderUPG(sourceCopy, border);
-                var processedImage = new ProcessedImage(sourceCopy, "UPG" + outputFileName);
+                Image<Rgba32> border = processor.GetBorder(IconType.UPG);
+                Image<Rgba32> result = AddIconBorderUPG(source, border);
+                var processedImage = new ProcessedImage(result, "UPG" + outputFileName);
                 list.Add(processedImage);
             }
             if (settings.BorderDISBTN && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.DISBTN);
+                Image<Rgba32> sourceCopy = source.Clone();
+                Image<Rgba32> border = processor.GetBorder(IconType.DISBTN);
                 AddIconBorderStandard(sourceCopy, border, IconType.DISBTN);
                 var processedImage = new ProcessedImage(sourceCopy, "DISBTN" + outputFileName);
                 list.Add(processedImage);
             }
             if (settings.BorderDISPAS && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.DISPAS);
+                Image<Rgba32> sourceCopy = source.Clone();
+                Image<Rgba32> border = processor.GetBorder(IconType.DISPAS);
                 AddIconBorderStandard(sourceCopy, border, IconType.DISPAS);
                 var processedImage = new ProcessedImage(sourceCopy, "DISPAS" + outputFileName);
                 list.Add(processedImage);
             }
             if (settings.BorderDISATC && !(isPreview && list.Count > 0))
             {
-                Bitmap sourceCopy = (Bitmap)source.Clone();
-                Bitmap border = processor.GetBorder(IconType.DISATC);
+                Image<Rgba32> sourceCopy = source.Clone();
+                Image<Rgba32> border = processor.GetBorder(IconType.DISATC);
                 AddIconBorderStandard(sourceCopy, border, IconType.DISATC);
                 var processedImage = new ProcessedImage(sourceCopy, "DISATC" + outputFileName);
                 list.Add(processedImage);
             }
 
             // Failsafe if no icon is selected
-            if(list.Count == 0)
+            if (list.Count == 0)
             {
                 var processedImage = new ProcessedImage(source, outputFileName);
                 list.Add(processedImage);
@@ -154,7 +141,7 @@ namespace WarcraftImageLab.ImageProcessing
             return list;
         }
 
-        private void AddIconBorderStandard(Bitmap source, Bitmap border, IconType iconType)
+        private void AddIconBorderStandard(Image<Rgba32> source, Image<Rgba32> border, IconType iconType)
         {
             int width = source.Width;
             int height = source.Height;
@@ -162,11 +149,10 @@ namespace WarcraftImageLab.ImageProcessing
             {
                 for (int y = 0; y < height; y++)
                 {
-                    Color color = source.GetPixel(x, y);
+                    Rgba32 color = source[x, y];
                     byte redSource = color.R;
                     byte greenSource = color.G;
                     byte blueSource = color.B;
-                    byte alphaSource = color.A;
 
                     // Disabled icon color saturation reduction
                     if (settings.BorderMode == BorderModeEnum.Reforged && (iconType == IconType.DISBTN || iconType == IconType.DISPAS || iconType == IconType.DISATC))
@@ -191,16 +177,12 @@ namespace WarcraftImageLab.ImageProcessing
                         greenInt = greenInt + (int)((255 - greenInt) * 0.05);
                         blueInt = blueInt + (int)((255 - blueInt) * 0.05);
 
-                        byte redNew = (byte)redInt;
-                        byte greenNew = (byte)greenInt;
-                        byte blueNew = (byte)blueInt;
-
-                        redSource = redNew;
-                        greenSource = greenNew;
-                        blueSource = blueNew;
+                        redSource = (byte)redInt;
+                        greenSource = (byte)greenInt;
+                        blueSource = (byte)blueInt;
                     }
 
-                    Color colorBorder = border.GetPixel(x, y);
+                    Rgba32 colorBorder = border[x, y];
 
                     byte redBorder = colorBorder.R;
                     byte greenBorder = colorBorder.G;
@@ -215,19 +197,19 @@ namespace WarcraftImageLab.ImageProcessing
                         byte greenBlended = (byte)((int)greenSource * (1 - alphaPercent) + (greenBorder * alphaPercent));
                         byte blueBlended = (byte)((int)blueSource * (1 - alphaPercent) + (blueBorder * alphaPercent));
 
-                        source.SetPixel(x, y, Color.FromArgb(255, redBlended, greenBlended, blueBlended));
+                        source[x, y] = new Rgba32(redBlended, greenBlended, blueBlended, 255);
                     }
                 }
             }
         }
 
-        private Bitmap AddIconBorderUPG(Bitmap source, Bitmap border)
+        private Image<Rgba32> AddIconBorderUPG(Image<Rgba32> original, Image<Rgba32> border)
         {
-            int width = source.Width;
-            int height = source.Height;
-            Bitmap canvas = new Bitmap(width, height);
+            int width = original.Width;
+            int height = original.Height;
+            Image<Rgba32> canvas = new Image<Rgba32>(width, height); // transparent
 
-            source = ResizeToFitUPGBorder(source);
+            using Image<Rgba32> source = ResizeToFitUPGBorder(original);
 
             int widthResized = source.Width;
             int heightResized = source.Height;
@@ -236,21 +218,18 @@ namespace WarcraftImageLab.ImageProcessing
             {
                 for (int y = 0; y < height; y++)
                 {
-                    Color color = Color.FromArgb(255, 0, 0, 0);
+                    Rgba32 color = new Rgba32(0, 0, 0, 255);
                     if (x < widthResized && y < heightResized)
-                        color = source.GetPixel(x, y);
-
-                    if (x < source.Width && y < source.Height)
                     {
-                        canvas.SetPixel(x, y, color);
+                        color = source[x, y];
+                        canvas[x, y] = color;
                     }
 
                     byte redSource = color.R;
                     byte greenSource = color.G;
                     byte blueSource = color.B;
-                    byte alphaSource = color.A;
 
-                    Color colorBorder = border.GetPixel(x, y);
+                    Rgba32 colorBorder = border[x, y];
 
                     byte redBorder = colorBorder.R;
                     byte greenBorder = colorBorder.G;
@@ -262,7 +241,7 @@ namespace WarcraftImageLab.ImageProcessing
                     // This is compensated for here.
                     if (colorBorder.R > 216 && colorBorder.G == 0 && colorBorder.B == 0)
                     {
-                        canvas.SetPixel(x, y, Color.FromArgb(0, 0, 0, 0)); // The border's red color becomes 100% transparent.
+                        canvas[x, y] = new Rgba32(0, 0, 0, 0); // The border's red color becomes 100% transparent.
                     }
                     else if (alphaBorder != 0)
                     {
@@ -272,7 +251,7 @@ namespace WarcraftImageLab.ImageProcessing
                         byte greenBlended = (byte)((int)greenSource * (1 - alphaPercent) + (greenBorder * alphaPercent));
                         byte blueBlended = (byte)((int)blueSource * (1 - alphaPercent) + (blueBorder * alphaPercent));
 
-                        canvas.SetPixel(x, y, Color.FromArgb(255, redBlended, greenBlended, blueBlended));
+                        canvas[x, y] = new Rgba32(redBlended, greenBlended, blueBlended, 255);
                     }
                 }
             }
@@ -280,12 +259,10 @@ namespace WarcraftImageLab.ImageProcessing
             return canvas;
         }
 
-        private Bitmap ResizeToFitUPGBorder(Bitmap bitmap)
+        private Image<Rgba32> ResizeToFitUPGBorder(Image<Rgba32> image)
         {
             int size = settings.BorderMode == BorderModeEnum.Classic ? 56 : 222;
-            Bitmap resized = new Bitmap(bitmap, new Size(size, size));
-
-            return resized;
+            return image.Clone(x => x.Resize(size, size));
         }
     }
 }

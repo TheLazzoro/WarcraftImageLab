@@ -1,0 +1,55 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             x:Class="WarcraftImageLab.Export.SettingsBLPControl">
+    <Grid ColumnDefinitions="*,80"
+          RowDefinitions="Auto,Auto,Auto,Auto">
+
+        <ComboBox x:Name="comboboxBlpType"
+                  HorizontalAlignment="Stretch"
+                  SelectionChanged="comboboxBlpType_SelectionChanged" />
+
+        <TextBlock x:Name="textblockQuality"
+                   Grid.Row="1"
+                   Text="Image Quality:"
+                   Margin="0,10,0,10" />
+        <Slider x:Name="sliderQuality"
+                Grid.Row="2"
+                TickFrequency="1"
+                Minimum="1"
+                Maximum="100"
+                IsSnapToTickEnabled="True"
+                Margin="0,0,20,0"
+                ValueChanged="sliderQuality_ValueChanged" />
+        <TextBlock x:Name="textblockPalette"
+                   Grid.Row="1"
+                   Text="Color Palette:"
+                   Margin="0,10,0,10" />
+        <Slider x:Name="sliderPalette"
+                Grid.Row="2"
+                TickFrequency="1"
+                Minimum="1"
+                Maximum="256"
+                IsSnapToTickEnabled="True"
+                Margin="0,0,20,0"
+                ValueChanged="sliderPalette_ValueChanged" />
+        <TextBlock x:Name="textblockQualityNumber"
+                   Grid.Column="1"
+                   Grid.Row="2"
+                   VerticalAlignment="Center" />
+
+        <StackPanel Orientation="Horizontal"
+                    Grid.Row="3"
+                    Margin="0,10,0,0">
+            <TextBlock Text="Mipmap Count:"
+                       VerticalAlignment="Center" />
+            <TextBox x:Name="textboxMipmapCount"
+                     Width="50"
+                     Margin="5,0,0,0"
+                     TextChanged="textboxMipmapCount_TextChanged" />
+        </StackPanel>
+
+    </Grid>
+</UserControl>

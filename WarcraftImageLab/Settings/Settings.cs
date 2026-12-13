@@ -1,17 +1,14 @@
-﻿using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using WarcraftImageLab.ImageProcessing.Enums;
 
 namespace WarcraftImageLab
 {
     public class Settings
     {
-        private static Settings instance;
+        private static Settings? instance;
         private static readonly string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Warcraft Image Lab/settings.json");
 
         #region Window settings
@@ -74,38 +71,51 @@ namespace WarcraftImageLab
 
         #endregion
 
-
-        private Settings() { }
+        /// <summary>
+        /// Public so the JSON source generator can construct it. Use <see cref="Load"/> to get the shared instance.
+        /// </summary>
+        public Settings() { }
 
         public static Settings Load()
         {
             if (instance != null)
                 return instance;
 
-            Settings settings;
+            Settings? settings = null;
             if (File.Exists(filePath))
             {
-                var file = File.ReadAllText(filePath);
-                settings = JsonConvert.DeserializeObject<Settings>(file);
+                try
+                {
+                    var file = File.ReadAllText(filePath);
+                    settings = JsonSerializer.Deserialize(file, SettingsJsonContext.Default.Settings);
+                }
+                catch (Exception)
+                {
+                    // Corrupt or incompatible settings file. Fall back to defaults.
+                }
             }
-            else
-            {
-                settings = new Settings();
-            }
-            instance = settings;
+            instance = settings ?? new Settings();
 
-            return settings;
+            return instance;
         }
 
         public static void Save()
         {
-            string dir = Path.GetDirectoryName(filePath);
-            string fileName = Path.GetFileName(filePath);
+            if (instance == null)
+                return;
+
+            string dir = Path.GetDirectoryName(filePath)!;
 
             if (!Directory.Exists(dir))
                 Directory.CreateDirectory(dir);
 
-            File.WriteAllText(Path.Combine(dir, fileName), JsonConvert.SerializeObject(instance, Formatting.Indented));
+            File.WriteAllText(filePath, JsonSerializer.Serialize(instance, SettingsJsonContext.Default.Settings));
         }
+    }
+
+    [JsonSourceGenerationOptions(WriteIndented = true, IncludeFields = true)]
+    [JsonSerializable(typeof(Settings))]
+    internal partial class SettingsJsonContext : JsonSerializerContext
+    {
     }
 }

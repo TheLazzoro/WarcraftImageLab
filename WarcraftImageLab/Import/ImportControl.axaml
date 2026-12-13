@@ -1,0 +1,65 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             x:Class="WarcraftImageLab.Import.ImportControl"
+             Height="120">
+    <Grid ColumnDefinitions="*,*,*"
+          RowDefinitions="*,25">
+
+        <ScrollViewer Grid.ColumnSpan="3"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled"
+                      Margin="0,0,5,0">
+
+            <HeaderedContentControl Theme="{StaticResource GroupBox}"
+                                    Margin="6"
+                                    Header="Import">
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center">
+                    <Button x:Name="btnImportFile"
+                            Classes="orange"
+                            Width="80"
+                            Height="30"
+                            Content="Choose File"
+                            Margin="4"
+                            Click="btnImportFile_Click" />
+
+                    <TextBlock VerticalAlignment="Center"
+                               Margin="8"
+                               Text="or" />
+
+                    <Button x:Name="btnImportFolder"
+                            Classes="orange"
+                            Width="100"
+                            Height="30"
+                            Content="Choose Folder"
+                            Margin="4"
+                            Click="btnImportFolder_Click" />
+
+                    <TextBlock VerticalAlignment="Center"
+                               Margin="8"
+                               Text="or" />
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock HorizontalAlignment="Center" Text="Drop Files" />
+                        <Image Source="/Resources/drag2.png"
+                               Width="48"
+                               Height="48" />
+                    </StackPanel>
+                </StackPanel>
+            </HeaderedContentControl>
+        </ScrollViewer>
+
+        <CheckBox x:Name="checkBoxSubfolders"
+                  Grid.Row="1"
+                  Grid.ColumnSpan="2"
+                  VerticalAlignment="Center"
+                  Content="Include Subfolders"
+                  Margin="5,0,0,0"
+                  IsChecked="True" />
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,58 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="WarcraftImageLab.AboutWindow"
+        Title="About"
+        Icon="/logo.ico"
+        Height="175" Width="335"
+        Background="#222"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        KeyDown="Window_KeyDown">
+    <Grid Margin="10"
+          RowDefinitions="30,30,30,30,30"
+          ColumnDefinitions="80,*">
+
+        <Border Grid.RowSpan="3"
+                Width="64"
+                Height="64"
+                VerticalAlignment="Top"
+                UseLayoutRounding="True">
+            <Image Source="/Resources/Warcraft W.png" />
+        </Border>
+
+        <TextBlock x:Name="lblProductName"
+                   Grid.Column="1"
+                   Grid.Row="0"
+                   Text="Warcraft Image Lab"
+                   FontFamily="Bahnschrift"
+                   FontWeight="Bold"
+                   FontSize="16" />
+        <TextBlock x:Name="lblVersion"
+                   Grid.Column="1"
+                   Grid.Row="1"
+                   Text="Version: ?" />
+        <TextBlock x:Name="lblCopyright"
+                   Grid.Column="1"
+                   Grid.Row="2"
+                   Text="Copyright © 2023" />
+        <TextBlock x:Name="lblAuthor"
+                   Grid.Column="1"
+                   Grid.Row="3"
+                   Text="Author: LazZ" />
+
+        <Button x:Name="btnOK"
+                Classes="orange"
+                Content="OK"
+                Grid.Column="1"
+                Grid.Row="4"
+                Width="70"
+                Height="22"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Right"
+                Click="btnOK_Click" />
+
+    </Grid>
+</Window>

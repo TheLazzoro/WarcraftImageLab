@@ -1,0 +1,30 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="WarcraftImageLab.Dialogs.MessageWindow"
+        Title="MessageWindow"
+        Icon="/logo.ico"
+        Height="165" Width="385"
+        Background="#4C4C4C"
+        WindowStartupLocation="CenterOwner"
+        KeyDown="Window_KeyDown">
+    <Grid RowDefinitions="*,35">
+
+        <TextBlock x:Name="textBlockMessage"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center" />
+
+        <Button x:Name="btnOk"
+                Classes="orange"
+                Grid.Row="1"
+                HorizontalAlignment="Right"
+                Width="60"
+                Margin="5"
+                Content="OK"
+                Click="btnOk_Click" />
+
+    </Grid>
+</Window>

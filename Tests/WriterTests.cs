@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.PixelFormats;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -58,7 +59,7 @@ namespace Tests
             Writer writer = new Writer(fileName, outputDir, files);
             writer.Write();
             string expectedPath = Path.Combine(outputDir, fileName) + extension;
-            Bitmap image = Reader.ReadImageFile(expectedPath);
+            using Image<Rgba32> image = Reader.ReadImageFile(expectedPath);
 
             Assert.IsTrue(File.Exists(expectedPath));
             Assert.IsNotNull(image);

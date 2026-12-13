@@ -1,0 +1,62 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:content="clr-namespace:WarcraftImageLab.Content"
+        mc:Ignorable="d"
+        x:Class="WarcraftImageLab.MainWindow"
+        Title="Warcraft Image Lab"
+        Icon="/logo.ico"
+        Height="415" Width="785"
+        Background="#323232"
+        DragDrop.AllowDrop="True"
+        Closing="Window_Closing">
+    <Grid x:Name="grid"
+          ColumnDefinitions="140,*,*"
+          RowDefinitions="140,35,35,35,*">
+
+        <Image Source="/Resources/Warcraft W.png"
+               Width="64"
+               Height="64"
+               Margin="18" />
+
+        <Rectangle Fill="#696969"
+                   Grid.Column="1"
+                   Grid.ColumnSpan="2"
+                   Grid.RowSpan="5" />
+
+        <Button x:Name="btnTabImport"
+                Classes="menu"
+                Grid.Row="1"
+                Content="IMPORT"
+                Click="btnTabImport_Click" />
+
+        <Button x:Name="btnTabFilters"
+                Classes="menu"
+                Grid.Row="2"
+                Content="FILTERS"
+                Click="btnTabFilters_Click" />
+
+        <Button x:Name="btnTabExport"
+                Classes="menu"
+                Grid.Row="3"
+                Content="EXPORT"
+                Click="btnTabExport_Click" />
+
+        <Button x:Name="btnAbout"
+                Classes="menu"
+                Grid.Row="4"
+                Content="ABOUT"
+                Height="35"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,20"
+                Click="btnAbout_Click" />
+
+        <content:MainControl x:Name="mainControl"
+                             Grid.Column="1"
+                             Grid.ColumnSpan="2"
+                             Grid.RowSpan="5"
+                             Margin="5" />
+
+    </Grid>
+</Window>

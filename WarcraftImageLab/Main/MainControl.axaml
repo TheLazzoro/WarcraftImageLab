@@ -1,0 +1,83 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:model="clr-namespace:WarcraftImageLab.Model"
+             xmlns:preview="clr-namespace:WarcraftImageLab.Preview"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:Class="WarcraftImageLab.Content.MainControl"
+             Background="#4B4B4B">
+    <Grid x:Name="grid"
+          ColumnDefinitions="500,*"
+          RowDefinitions="Auto,*,40">
+
+        <Grid Grid.Row="1"
+              Margin="5,0,10,0"
+              RowDefinitions="Auto,*">
+
+            <!-- Column headers -->
+            <Grid ColumnDefinitions="350,100,*">
+                <Border Classes="listHeader">
+                    <TextBlock Text="File" />
+                </Border>
+                <Border Classes="listHeader" Grid.Column="1">
+                    <TextBlock Text="Size" />
+                </Border>
+                <Border Classes="listHeader" Grid.Column="2" BorderThickness="1" />
+            </Grid>
+
+            <ListBox x:Name="listViewFiles"
+                     Classes="list"
+                     Grid.Row="1"
+                     SelectionMode="Multiple"
+                     SelectionChanged="listViewFiles_SelectionChanged"
+                     KeyDown="listViewFiles_KeyDown">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="model:FileItem">
+                        <Grid ColumnDefinitions="350,100"
+                              Background="Transparent"
+                              ToolTip.Tip="{Binding FullPath}">
+                            <TextBlock Text="{Binding FileName}"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="4,0" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Size}"
+                                       Margin="4,0" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+                <ListBox.ContextMenu>
+                    <ContextMenu Opening="listViewFiles_ContextMenuOpening">
+                        <MenuItem x:Name="menuExport" Header="Export" Click="menuExport_Click" />
+                        <MenuItem x:Name="menuOpenFileLocation" Header="Open File Location" Click="menuOpenFileLocation_Click" />
+                        <MenuItem x:Name="menuRemoveItem" Header="Remove" Click="menuRemoveItem_Click" />
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+            </ListBox>
+        </Grid>
+
+        <TextBlock x:Name="textBlockItemCount"
+                   Grid.Row="2"
+                   VerticalAlignment="Center"
+                   Margin="5"
+                   Text="Items:" />
+        <Button x:Name="btnClearList"
+                Classes="orange"
+                Grid.Row="2"
+                Width="85"
+                Margin="5,5,10,5"
+                HorizontalAlignment="Right"
+                Content="Clear List"
+                Click="btnClearList_Click" />
+
+        <GridSplitter Grid.RowSpan="3"
+                      Width="5"
+                      HorizontalAlignment="Right"
+                      ResizeDirection="Columns" />
+        <preview:PreviewControl x:Name="previewControl"
+                                Grid.Column="1"
+                                Grid.RowSpan="3" />
+
+    </Grid>
+</UserControl>

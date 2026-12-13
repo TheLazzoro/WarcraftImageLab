@@ -2,130 +2,48 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net6.0-windows7.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <UseWPF>true</UseWPF>
-    <UseWindowsForms>True</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Version>1.0.0</Version>
     <ApplicationIcon>logo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Avalonia -->
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+
+    <!-- Native AOT. Publish with: dotnet publish -c Release -r win-x64 -->
+    <PublishAot>true</PublishAot>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="libwebp_x64.dll" />
-    <None Remove="libwebp_x86.dll" />
-    <None Remove="Resources\BLPLAB\blplabcl.exe" />
-    <None Remove="Resources\BLPLAB\blplabcl.txt" />
-    <None Remove="Resources\BLPLAB\swdn_blp.dll" />
-    <None Remove="Resources\drag.png" />
-    <None Remove="Resources\drag2.png" />
-    <None Remove="Resources\Icon_Border.png" />
-    <None Remove="Resources\Icon_Border_Attack.png" />
-    <None Remove="Resources\Icon_Border_Attack_Upgrade.png" />
-    <None Remove="Resources\Icon_Border_Autocast.png" />
-    <None Remove="Resources\Icon_Border_Disabled.png" />
-    <None Remove="Resources\Icon_Border_Passive.png" />
-    <None Remove="Resources\Reforged_Icon_Border_Attack.png" />
-    <None Remove="Resources\Reforged_Icon_Border_Attack_Upgrade.png" />
-    <None Remove="Resources\Reforged_Icon_Border_Autocast.png" />
-    <None Remove="Resources\Reforged_Icon_Border_Button.png" />
-    <None Remove="Resources\Reforged_Icon_Border_Disabled.png" />
-    <None Remove="Resources\Reforged_Icon_Border_Passive.png" />
-    <None Remove="Resources\Reforged_Icon_Border_Passive_Disabled.png" />
-    <None Remove="Resources\transparencytiles.PNG" />
-    <None Remove="Resources\Warcraft W.png" />
+    <!-- Images used by the UI, embedded and referenced through avares:// URIs. -->
+    <AvaloniaResource Include="logo.ico" />
+    <AvaloniaResource Include="Resources\Warcraft W.png" />
+    <AvaloniaResource Include="Resources\drag2.png" />
+    <AvaloniaResource Include="Resources\transparencytiles.PNG" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="libwebp_x64.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="libwebp_x86.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="logo.ico" />
-    <Content Include="Resources\BLPLAB\blplabcl.exe">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\BLPLAB\blplabcl.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\BLPLAB\swdn_blp.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\drag.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\drag2.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Icon_Border.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Icon_Border_Attack.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Icon_Border_Attack_Upgrade.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Icon_Border_Autocast.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Icon_Border_Disabled.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Icon_Border_Passive.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Reforged_Icon_Border_Attack.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Reforged_Icon_Border_Attack_Upgrade.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Reforged_Icon_Border_Autocast.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Reforged_Icon_Border_Button.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Reforged_Icon_Border_Disabled.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Reforged_Icon_Border_Passive.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Reforged_Icon_Border_Passive_Disabled.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\transparencytiles.PNG">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Warcraft W.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <!-- Files read from disk at runtime (icon borders, BLPLAB command line tool). -->
+    <Content Include="Resources\BLPLAB\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\Icon_Border*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\Reforged_Icon_Border*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="BCnEncoder.Net" Version="1.2.3" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="1.0.4" />
-    <PackageReference Include="Svg" Version="3.4.4" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="BCnEncoder.Net" Version="2.3.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="Svg.Skia" Version="5.1.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\War3Net\War3Net.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Dialogs\MessageWindow.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Export\SettingsBLPControl.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="Export\SettingsWebPControl.xaml.cs">
-      <SubType>Code</SubType>
-    </Compile>
   </ItemGroup>
 
 </Project>

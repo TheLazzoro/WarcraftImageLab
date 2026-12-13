@@ -1,0 +1,86 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:customcomponents="clr-namespace:WarcraftImageLab.CustomComponents"
+             mc:Ignorable="d"
+             x:Class="WarcraftImageLab.Filters.FiltersControl">
+    <Grid RowDefinitions="*,40">
+
+        <HeaderedContentControl Theme="{StaticResource GroupBox}"
+                                Header="Warcraft III Icon Overlays"
+                                Margin="5,5,10,0">
+            <Grid RowDefinitions="30,*,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="150" />
+                    <ColumnDefinition Width="*" MinWidth="150" />
+                    <ColumnDefinition Width="*" MinWidth="100" />
+                </Grid.ColumnDefinitions>
+
+                <RadioButton x:Name="radBtnNone"
+                             Content="None"
+                             VerticalAlignment="Center"
+                             Click="radBtnNone_Click"
+                             IsCheckedChanged="radBtn_IsCheckedChanged" />
+                <RadioButton x:Name="radBtnClassic"
+                             Grid.Column="1"
+                             Content="Classic"
+                             VerticalAlignment="Center"
+                             Click="radBtnClassic_Click"
+                             IsCheckedChanged="radBtn_IsCheckedChanged" />
+                <RadioButton x:Name="radBtnReforged"
+                             Grid.Column="2"
+                             Content="Reforged"
+                             VerticalAlignment="Center"
+                             Click="radBtnReforged_Click"
+                             IsCheckedChanged="radBtn_IsCheckedChanged" />
+
+                <StackPanel Grid.Row="1">
+                    <CheckBox x:Name="checkBTN" Content="BTN" Margin="0,10,0,0" Click="checkBTN_Click" />
+                    <CheckBox x:Name="checkPAS" Content="PAS" Margin="0,10,0,0" Click="checkPAS_Click" />
+                    <CheckBox x:Name="checkATC" Content="ATC" Margin="0,10,0,0" Click="checkATC_Click" />
+                    <CheckBox x:Name="checkInfocard" Content="Infocard" Margin="0,10,0,0" Click="checkInfocard_Click" />
+                    <CheckBox x:Name="checkInfocardUpgrade" Content="Infocard-Upgrade" Margin="0,10,0,0" Click="checkInfocardUpgrade_Click" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1">
+                    <CheckBox x:Name="checkDISBTN" Content="DISBTN" Margin="0,10,0,0" Click="checkDISBTN_Click" />
+                    <CheckBox x:Name="checkDISPAS" Content="DISPAS" Margin="0,10,0,0" Click="checkDISPAS_Click" />
+                    <CheckBox x:Name="checkDISATC" Content="DISATC" Margin="0,10,0,0" Click="checkDISATC_Click" />
+                </StackPanel>
+
+                <TextBlock x:Name="textblockMessage"
+                           Grid.Row="2"
+                           Grid.ColumnSpan="2"
+                           VerticalAlignment="Bottom"
+                           Foreground="Orange" />
+
+            </Grid>
+        </HeaderedContentControl>
+        <StackPanel Orientation="Horizontal"
+                    Grid.Row="1"
+                    Margin="5"
+                    VerticalAlignment="Center">
+
+            <CheckBox x:Name="checkboxResize"
+                      Content="Resize"
+                      Click="checkboxResize_Click" />
+            <TextBlock Margin="20,0,0,0"
+                       VerticalAlignment="Center"
+                       Text="Width:" />
+            <customcomponents:TextBoxInteger x:Name="textboxWidth"
+                                             IsEnabled="False"
+                                             Width="40"
+                                             Margin="5,0,0,0"
+                                             TextChanged="textboxWidth_TextChanged" />
+            <TextBlock Margin="20,0,0,0"
+                       VerticalAlignment="Center"
+                       Text="Height:" />
+            <customcomponents:TextBoxInteger x:Name="textboxHeight"
+                                             IsEnabled="False"
+                                             Width="40"
+                                             Margin="5,0,0,0"
+                                             TextChanged="textboxHeight_TextChanged" />
+        </StackPanel>
+
+    </Grid>
+</UserControl>
